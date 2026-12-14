@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda de Aplicaciones - Coloquio 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Tienda de Aplicaciones</h1>
+    <p>Gestión de software mediante Programación Orientada a Objetos</p>
+  </header>
+
+  <main class="contenedor">
+    <!-- Formulario para agregar aplicaciones -->
+    <section class="panel-formulario">
+      <h2>Agregar Nueva Aplicación</h2>
+      <form id="form-app">
+        <div class="campo">
+          <label for="nombre">Nombre de la aplicación:</label>
+          <input type="text" id="nombre" placeholder="Ej: Visual Studio Code" required>
+        </div>
+
+        <div class="campo">
+          <label for="desarrollador">Desarrollador:</label>
+          <input type="text" id="desarrollador" placeholder="Ej: Microsoft" required>
+        </div>
+
+        <div class="campo">
+          <label for="tamanio">Tamaño (MB):</label>
+          <input type="number" id="tamanio" min="1" step="0.1" placeholder="Ej: 120.5" required>
+        </div>
+
+        <div class="campo">
+          <label for="estado">Estado inicial:</label>
+          <select id="estado">
+            <option value="No instalada">No instalada</option>
+            <option value="Instalada">Instalada</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primario">Agregar Aplicación</button>
+      </form>
+    </section>
+
+    <!-- Sección de control y listado de tarjetas -->
+    <section class="panel-catalogo">
+      <div class="barra-acciones">
+        <h2>Catálogo de Software</h2>
+        <div class="contador-box">
+          <button id="btn-contar" class="btn-secundario">Contar instaladas</button>
+          <span id="resultado-contador"></span>
+        </div>
+      </div>
+
+      <!-- Aquí se inyectan dinámicamente las tarjetas -->
+      <div id="lista-apps" class="grilla-apps"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
